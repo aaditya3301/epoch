@@ -5,8 +5,8 @@ Decentralized time capsules on Ethereum. Seal files with a future unlock date an
 ## How It Works
 
 1. **Seal** — Pick a file, set a password and unlock date. The file is AES-encrypted client-side, uploaded to IPFS via Pinata, and the metadata is stored on-chain.
-2. **Wait** — The capsule remains locked until the unlock date passes.
-3. **Unlock** — Chat with the Guardian (AI vault keeper) to verify your capsule and provide the password. The file is fetched from IPFS, decrypted, and downloaded.
+2. **Wait** — The prototype enforces an unlock date in its contract workflow; public blockchain data and IPFS content are not private by default.
+3. **Unlock** — The Guardian UI demonstrates the unlock workflow. Do not provide a real password or sensitive file: client-side and on-chain secrets and any cloud LLM processing require redesign before real privacy can be guaranteed.
 
 ## Tech Stack
 
@@ -104,3 +104,7 @@ ollama serve
 ## License
 
 MIT
+
+## Security notice
+
+Vite-prefixed environment values are browser-visible, not server-side secrets. Do not use unrestricted Pinata/Groq credentials in a public client. Passwords sent to public-chain transactions or remote model prompts may be exposed. Use mock credentials, synthetic files and a test network; verify contract and encryption design before accepting real private content.
